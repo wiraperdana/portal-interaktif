@@ -56,10 +56,7 @@
 <button class="ai-fab" id="aiFab" type="button" aria-controls="aiPanel" aria-expanded="false"><i class="ph ph-sparkle" aria-hidden="true"></i><span>Tanya AI</span></button>
 <section class="ai-panel" id="aiPanel" role="dialog" aria-label="Tanya AI" hidden>
   <header><strong>Tanya AI</strong><span class="ai-actions"><a class="icon-btn" id="aiFull" href="#/tanya" aria-label="Buka Tanya AI layar penuh" title="Layar penuh"><i class="ph ph-arrows-out-simple" aria-hidden="true"></i></a><button class="icon-btn" id="aiClose" type="button" aria-label="Tutup"><i class="ph ph-x" aria-hidden="true"></i></button></span></header>
-  <div class="ai-body">
-    <p>Tanya AI belum tersambung di versi statis ini. Jawaban nyata membutuhkan backend yang membaca isi portal.</p>
-    <p class="muted" id="aiContext"></p>
-  </div>
+  <div class="ai-body" id="aiBody"></div>
 </section>
 
 <dialog class="slide-dialog" id="slideDialog" aria-label="Slide ringkasan">
@@ -78,13 +75,26 @@
   <p id="termBody"></p>
 </dialog>
 
-<!-- Isi portal: ganti tiga berkas ini untuk topik baru. Kode di app.js tidak perlu diubah. -->
+<!-- Berkas data portal: untuk satu topik isi content.js; untuk multi-topik isi course.js + bank.js + mindmaps.js + practice.js. -->
+<script src="course.js"></script>
 <script src="content.js"></script>
 <script src="images.js"></script>
 <script src="sims.js"></script>
+<script src="bank.js"></script>
+<script src="mindmaps.js"></script>
+<script src="practice.js"></script>
 <script src="lib/katex/katex.min.js"></script>
 <script src="lib/katex/auto-render.min.js"></script>
 <script src="lib/mindmap.js"></script>
+<script src="core/utils.js"></script>
+<script src="core/state.js"></script>
+<script src="core/chrome.js"></script>
+<script src="core/qnav.js"></script>
+<script src="core/module.js"></script>
+<script src="core/bank.js"></script>
+<script src="core/exam.js"></script>
+<script src="core/practice.js"></script>
+<script src="core/ai.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

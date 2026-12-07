@@ -35,12 +35,15 @@ Ujinya sederhana: **apakah kata ini diucapkan orang saat ngobrol?** Kalau tidak,
 - **Satu konsep, satu nama** di seluruh portal. Nama di judul modul, definisi, kamus, kuis, dan slide harus sama persis.
 - **Jangan mengarang istilah.** Bila sebuah konsep belum punya nama di sumber, tanya pengguna dulu sebelum memberinya nama.
 
-## Kalimat
+## Kalimat dan struktur paragraf
 
-- Kalimat pendek dan sederhana. Satu kalimat, satu gagasan.
-- Kalimat afirmatif. Nyatakan apa yang terjadi, bukan apa yang tidak terjadi.
-- Tanpa em dash. Pakai koma atau titik.
-- Sapaan "kamu" untuk pembaca.
+- Kalimat pendek dan sederhana. Satu kalimat membawa satu gagasan, dengan kalimat majemuk paling banyak dua klausa.
+- Kalimat afirmatif dan langsung. Nyatakan kondisi atau tindakan yang diinginkan secara positif; hindari pola retoris seperti "X bukan Y" kecuali untuk koreksi eksplisit atau batasan teknis.
+- Tanpa em dash dan tanpa tanda pasal. Pakai koma, titik, atau tulis eksplisit ("bagian 3", "bab 2").
+- Judul, subjudul langkah, dan label ditulis seperti ucapan manusia dengan subjek atau kata kerja yang utuh. Hindari pola titik dua fragmen khas mesin seperti `Langkah 1: SGD` atau `Langkah 2: ReLU`; tulis alami seperti `1. Hitung jumlah update pada SGD`.
+- Setiap paragraf membawa satu gagasan utama dengan pola yang jelas (deduktif di kalimat pertama, induktif di kalimat terakhir, atau campuran).
+- Penanda kesimpulan pamungkas ("Oleh karena itu", "Dengan demikian", "Jadi,") dipakai paling banyak satu kali di paragraf penutup sebuah bagian; hindari mengulang kata "jadi" di setiap langkah antara.
+- Sapaan konsisten di seluruh satu halaman (pilih satu: "kamu" untuk gaya santai portal belajar, atau "Anda" / "kita" untuk gaya latihan dan simulasi ujian formal).
 
 ## Label baku
 

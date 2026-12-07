@@ -38,6 +38,8 @@ Bila sebuah modul memakai pengetahuan di atas SMA, misalnya perkalian matriks at
 
 Bagian Inti memakai satu tokoh dan satu situasi. Unit Pendalaman boleh memakai contoh lain, tetapi tetap di dunia yang mirip, supaya pembaca tidak berganti konteks terus-menerus. Contoh yang baik: toko roti untuk rantai pasok, belanja sepatu di marketplace untuk pasar digital.
 
+Analogi di unit, kartu Konsep, dan pembahasan soal diambil dari dunia yang sama, dan setiap unsurnya dipetakan balik ke istilah teknis. Kenapa: pembaca yang terus berganti dunia analogi harus mempelajari dua hal sekaligus, yaitu dunianya dan konsepnya. Aturannya ada di `pembahasan-soal.md`.
+
 ## Ukuran
 
 | Hal | Patokan |

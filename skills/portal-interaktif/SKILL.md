@@ -1,6 +1,6 @@
 ---
 name: portal-interaktif
-description: Ubah bahan belajar apa pun (slide PDF atau PPTX, transkrip, video, gambar, catatan, buku, attachment lain) menjadi portal belajar interaktif statis berbahasa Indonesia. Portalnya punya beranda topik, mindmap tiga lapis yang bisa dilipat, modul berpola mikro (Inti, Pendalaman, Cek pemahaman), slide infografis per sub-modul dari /claude-imagegen, kamus istilah, kuis 5 soal x 5 opsi, syarat selesai modul, pencarian, dan mode gelap. Semua berjalan dari file:// tanpa server. Pakai saat pengguna meminta "buat portal belajar", "portal interaktif", "/portal-interaktif", atau ingin materi kuliah, pelatihan, atau workshop dijadikan halaman belajar mandiri.
+description: Ubah bahan belajar apa pun (slide PDF atau PPTX, transkrip, video, gambar, catatan, buku, attachment lain) menjadi portal belajar interaktif statis berbahasa Indonesia. Portalnya punya beranda topik, mindmap tiga lapis yang bisa dilipat, modul berpola mikro (Inti, Pendalaman, Cek pemahaman), slide infografis per sub-modul dari /claude-imagegen, kamus istilah, kuis 5 soal x 5 opsi, syarat selesai modul, pencarian, dan mode gelap. Semua berjalan dari file:// tanpa server. Juga dipakai untuk halaman latihan yang membahas contoh soal langkah demi langkah dengan bekal pengetahuan, animasi interaktif, lembar isian, dan tutor. Pakai saat pengguna meminta "buat portal belajar", "portal interaktif", "/portal-interaktif", atau ingin materi kuliah, pelatihan, atau workshop dijadikan halaman belajar mandiri.
 ---
 
 # portal-interaktif
@@ -54,7 +54,8 @@ Baca `references/intake.md`. Ringkasnya:
 3. Tiap modul berisi tiga sampai delapan unit Pendalaman. Satu unit membawa satu gagasan.
 4. Beri setiap modul judul pendek (`short`) yang langsung menyebut pokok bahasannya, misalnya "Residual & Loss". Rancang data mini, peta cerita Persiapan, dan satu simulasi untuk tiap modul yang membutuhkannya.
 5. Terapkan `references/standar-a.md` bagian 1 dan 2: petakan setiap butir sumber ke unit, lalu tambahkan unit **Kilas prasyarat** untuk pengetahuan awal yang melampaui SMA.
-6. Tunjukkan peta itu ke pengguna sebagai tabel: bab, modul, judul unit, dan istilah kunci. Tunggu persetujuan.
+6. Pilih **satu dunia analogi** untuk seluruh topik, lalu petakan unsurnya ke istilah teknis. Contohnya kehidupan bertetangga untuk clustering: rumah adalah titik data, dan lapak bakso adalah centroid. Aturannya ada di `references/pembahasan-soal.md`, bagian "Analogi yang konsisten".
+7. Tunjukkan peta itu ke pengguna sebagai tabel: bab, modul, judul unit, istilah kunci, dan dunia analogi. Tunggu persetujuan.
 
 ### 3. Pasang boilerplate
 
@@ -74,6 +75,8 @@ Ikuti `references/content-schema.md` untuk bentuk datanya. Ikuti `references/pol
 - **Kuis lima soal, lima opsi** per modul. Soal berupa kasus singkat, bukan hafalan definisi. Untuk topik kuantitatif, minimal dua soal hitungan.
 - **Notasi matematika** ditulis LaTeX di antara `$...$` atau `$$...$$`, dirender KaTeX yang sudah dibundel. Judul, brief, dan slide tetap Unicode. Aturannya di `references/notasi-matematika.md`.
 - **Setiap rumus diturunkan langkah demi langkah dan punya contoh angka**, yang hasilnya dicek ulang dengan skrip, bukan dihitung di kepala.
+- **Contoh soal dibahas sebagai buku kerja atau simulasi ujian mandiri.** Untuk buku kerja multi-langkah, pecah per langkah menjadi kartu Konsep, Lembar isian, dan Tutor Sokratik. Untuk simulasi ujian bergaya LMS (PG, checkbox *select one or more*, dropdown, Cloze numerik) dari arsip ujian atau soal buatan, setiap kotak pembahasan wajib berdiri sendiri dimulai dari blok **Konsep paling dasar**, membedah opsi pengecoh, menyertakan tips alat bantu resmi ujian (misalnya rumus MS Excel), serta menyediakan indikator soal terisi dan tombol `Flag question` aktif di panel navigasi. Rincian lengkap ada di `references/pembahasan-soal.md`.
+- **Setiap penjelasan prosedur punya animasi** yang bisa diputar, dijeda, dimundurkan, dan dimajukan per langkah, dengan caption per langkah.
 - Untuk topik besar, tulis isinya lewat skrip generator per bab (Python atau Node) yang mengeluarkan potongan `content.js`. Cara ini memudahkan revisi massal.
 
 ### 5. Siapkan gambar **[tanya bila belum diizinkan]**
@@ -116,7 +119,8 @@ Laporkan ke pengguna: jumlah modul, unit, soal, gambar, hasil QA, dan apa yang b
 
 ## Aturan tetap
 
-- **Jangan menyunting `app.js`, `style.css`, atau `index.html` di folder portal.** Perbaikan tampilan dilakukan di `boilerplate/`, lalu disalin ke semua portal. Isi khusus topik hanya boleh di `content.js`, `sims.js`, dan `assets/`.
+- **Jangan menyunting `app.js`, `core/*.js`, `style.css`, atau `index.html` di folder portal.** Perbaikan tampilan dilakukan di `boilerplate/`, lalu disalin ke semua portal. Isi khusus topik hanya boleh di `content.js` (atau `content/topik-N.js`), `course.js`, `bank.js`, `mindmaps.js`, `practice.js`, `sims.js`, dan `assets/`.
+- **Aturan cakupan dua lantai:** fitur lintas topik (Bank soal, Simulasi lintas topik, Rapor) wajib tinggal di lantai mata kuliah (`course.js`). Bila portal masih berupa portal satu topik, berhenti dan tanya pengguna sebelum menempelkan fitur lintas topik ke bingkai satu topik.
 - **Rasio gambar tidak boleh berubah.** Lebar dan tinggi selalu diambil dari `images.js`.
 - **Label bagian sudah baku**: Inti, Pendalaman, Cek pemahaman, Dari cerita ke istilah, Yang sering tertukar, Poin penting, Cek cepat, Penjelasan dengan bahasamu, Kuis, Mindmap modul. Jangan diganti tanpa persetujuan pengguna.
 - **Syarat selesai modul**: kelima soal dijawab dengan minimal empat benar, dan penjelasan dengan bahasamu minimal 40 karakter.
@@ -130,9 +134,10 @@ Laporkan ke pengguna: jumlah modul, unit, soal, gambar, hasil QA, dan apa yang b
 
 | Berkas | Isi |
 |---|---|
-| `boilerplate/` | Kode portal yang tidak memuat isi topik apa pun, termasuk KaTeX di `lib/katex/` |
+| `boilerplate/` | Kode portal modular (`core/*.js`, `app.js`, `style.css`, `index.html`) tanpa isi topik, termasuk KaTeX di `lib/katex/` |
 | `templates/content.template.js` | Titik awal `content.js` dengan komentar per field |
-| `scripts/new-portal.sh` | Salin boilerplate ke folder baru |
+| `scripts/new-portal.sh` | Salin boilerplate ke folder baru (mendukung `--multi` untuk portal dua lantai) |
+| `scripts/xmind2mindmap.cjs` | Konversi berkas `.xmind` ke `mindmaps.js` (tab Mindmap topik + unduh `.xmind`) |
 | `scripts/image-sizes.cjs` | Tulis `images.js` dari isi `assets/` |
 | `scripts/poster-briefs.cjs` | Susun brief infografis modul dari `module.poster` |
 | `scripts/slide-briefs.cjs` | Susun brief slide per unit dari `content.js` |
@@ -146,4 +151,6 @@ Laporkan ke pengguna: jumlah modul, unit, soal, gambar, hasil QA, dan apa yang b
 | `references/simulasi.md` | Kontrak `sims.js` |
 | `references/standar-a.md` | Patokan mutu: cakupan penuh, Kilas prasyarat, kedalaman ujian, latihan setara ujian |
 | `references/notasi-matematika.md` | Menulis rumus dengan LaTeX dan KaTeX, konvensi notasi, angka |
+| `references/pembahasan-soal.md` | Pembahasan contoh soal: Konsep, Lembar isian, Tutor, animasi langkah, analogi konsisten |
+| `references/rencana-upgrade.md` | Fitur boilerplate yang direncanakan tetapi belum ada: multi-topik, bank soal, Evaluasi Akhir, impor XMind, skill pendamping |
 | `references/qa.md` | Daftar periksa manual sebelum diserahkan |
